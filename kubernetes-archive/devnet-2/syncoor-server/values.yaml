@@ -22,11 +22,13 @@ syncoor-server:
     secretenv:
       enabled: true
       stringData:
-        AUTH_TOKEN: "syncoor<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>"
+        AUTH_TOKEN: "syncoor<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>"
 
   ingress:
     main:
-      className: ingress-nginx-public
+      className: traefik-devnets
+      annotations:
+        ethpandaops.io/exposure: "public"
       enabled: true
       hosts:
         - host: syncoor-api.heze-devnet-2.ethpandaops.io

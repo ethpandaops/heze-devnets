@@ -15,13 +15,10 @@ tracoor-single:
   ingress:
     http:
       enabled: true
-      className: ingress-nginx-public
+      className: traefik-devnets
       annotations:
-        nginx.ingress.kubernetes.io/proxy-body-size: "0"
-        nginx.ingress.kubernetes.io/configuration-snippet: |
-          sub_filter '</head>' '<script src="https://pandamenu.ethpandaops.io/panda-menu-1.0.1.js" integrity="sha384-icGX6g6CzB0tqlhDc6Su4c6IPVbcbUvfM3xjbbFYsYBwuZR79WkmOxDhGEPfmyn2" crossorigin="anonymous"></script></head>';
-          sub_filter_types text/html;
-          sub_filter_once off;
+        ethpandaops.io/exposure: "public"
+        traefik.ingress.kubernetes.io/router.middlewares: traefik-devnets-pandamenu@kubernetescrd
       hosts:
         - host: tracoor.heze-devnet-2.ethpandaops.io
           paths:
@@ -100,9 +97,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-bootnode-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-bootnode-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-bootnode-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-bootnode-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -110,9 +107,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-buildoor-lodestar-nethermind-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-buildoor-lodestar-nethermind-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-buildoor-lodestar-nethermind-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-buildoor-lodestar-nethermind-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -120,9 +117,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lighthouse-besu-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lighthouse-besu-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lighthouse-besu-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lighthouse-besu-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -130,9 +127,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lighthouse-ethrex-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lighthouse-ethrex-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lighthouse-ethrex-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lighthouse-ethrex-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -140,9 +137,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lighthouse-nethermind-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lighthouse-nethermind-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lighthouse-nethermind-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lighthouse-nethermind-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -150,9 +147,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lighthouse-reth-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lighthouse-reth-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lighthouse-reth-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lighthouse-reth-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -160,9 +157,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lodestar-besu-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lodestar-besu-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lodestar-besu-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lodestar-besu-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -170,9 +167,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lodestar-ethrex-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lodestar-ethrex-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lodestar-ethrex-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lodestar-ethrex-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -180,9 +177,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lodestar-nethermind-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lodestar-nethermind-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lodestar-nethermind-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lodestar-nethermind-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -190,9 +187,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lodestar-reth-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-lodestar-reth-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lodestar-reth-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-lodestar-reth-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -200,9 +197,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-prysm-besu-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-prysm-besu-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-prysm-besu-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-prysm-besu-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -210,9 +207,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-prysm-ethrex-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-prysm-ethrex-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-prysm-ethrex-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-prysm-ethrex-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -220,9 +217,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-prysm-nethermind-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-prysm-nethermind-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-prysm-nethermind-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-prysm-nethermind-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -230,9 +227,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-prysm-reth-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-prysm-reth-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-prysm-reth-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-prysm-reth-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -240,9 +237,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-teku-besu-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-teku-besu-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-teku-besu-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-teku-besu-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -250,9 +247,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-teku-ethrex-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-teku-ethrex-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-teku-ethrex-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-teku-ethrex-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true
@@ -260,9 +257,9 @@ tracoor-single:
         ethereum:
           overrideNetworkName: heze-devnet-2
           beacon:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-teku-reth-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@bn-teku-reth-1.srv.heze-devnet-2.ethpandaops.io
           execution:
-            nodeAddress: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-teku-reth-1.srv.heze-devnet-2.ethpandaops.io
+            nodeAddress: https://<path:../../secrets.sops.yaml#ethereum | jsonPath {.testnets.heze-devnets.node_ingress.combined}>@rpc-teku-reth-1.srv.heze-devnet-2.ethpandaops.io
             traceDisableMemory: true
             traceDisableStack: true
             traceDisableStorage: true

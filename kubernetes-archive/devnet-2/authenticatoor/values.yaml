@@ -53,6 +53,7 @@ authenticatoor:
       name: core-devs
       services:
       - faucet:drop_100eth
+      - upgradoor:details
 
   persistence:
     enabled: true
@@ -60,7 +61,9 @@ authenticatoor:
 
   ingress:
     enabled: true
-    className: ingress-nginx-public
+    className: traefik-devnets
+    annotations:
+      ethpandaops.io/exposure: "public"
     hosts:
       - host: auth.heze-devnet-2.ethpandaops.io
         paths:

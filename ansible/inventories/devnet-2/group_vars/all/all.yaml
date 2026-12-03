@@ -31,7 +31,7 @@ ethereum_node_cl_checkpoint_sync_enabled: false
 
 checkpoint_sync_url: https://checkpoint-sync.{{ ethereum_network_name }}.{{ domain }}
 #checkpoint_sync_url: https://{{ secret_nginx_shared_basic_auth.name }}:{{ secret_nginx_shared_basic_auth.password }}@{{ ethereum_node_beacon_prefix }}{{ checkpoint_sync_node }}.{{ ethereum_network_name }}.{{ domain }}
-checkpoint_sync_url_kube: https://<path:/secrets/services/services.enc.yaml#ethereum | jsonPath {.testnets.{{ devnet_name }}-devnets.node_ingress.combined}>@{{ ethereum_node_beacon_prefix }}{{ checkpoint_sync_node }}.{{ ethereum_network_name }}.{{ domain }}
+checkpoint_sync_url_kube: https://<path:{{ gen_kubernetes_config_class_secrets_file }}#ethereum | jsonPath {.testnets.{{ devnet_name }}-devnets.node_ingress.combined}>@{{ ethereum_node_beacon_prefix }}{{ checkpoint_sync_node }}.{{ ethereum_network_name }}.{{ domain }}
 
 #  ██████╗░░█████╗░██╗░░░░░███████╗  ██╗░░░██╗░█████╗░██████╗░░██████╗
 #  ██╔══██╗██╔══██╗██║░░░░░██╔════╝  ██║░░░██║██╔══██╗██╔══██╗██╔════╝
@@ -143,7 +143,7 @@ json_rpc_snooper_container_image: "{{ default_tooling_images.json_rpc_snooper }}
 # role: ethpandaops.general.ethereum_node
 ethereum_node_images_always_pull: true
 ethereum_node_metrics_exporter_enabled: true
-ethereum_node_xatu_sentry_enabled: false
+ethereum_node_xatu_sentry_enabled: true
 ethereum_node_cl_validator_enabled: "{{ validator_start is defined and validator_end is defined }}"
 ethereum_node_cl_validator_fee_recipient: "0xf97e180c050e5Ab072211Ad2C213Eb5AEE4DF134"
 ethereum_node_cl_ports_p2p_tcp: 9000
@@ -163,7 +163,12 @@ ethereum_node_validator_public_ipv6: "{{ host_ipv6_prefix | ansible.utils.ipaddr
 ethereum_node_snooper_rpc_public_ipv6: "{{ host_ipv6_prefix | ansible.utils.ipaddr(service_ipv6_offsets.snooper_rpc) | ansible.utils.ipaddr('address') if (docker_network_enable_ipv6 | bool) else '' }}"
 ethereum_node_snooper_engine_public_ipv6: "{{ host_ipv6_prefix | ansible.utils.ipaddr(service_ipv6_offsets.snooper_engine) | ansible.utils.ipaddr('address') if (docker_network_enable_ipv6 | bool) else '' }}"
 ethereum_node_skip_cleanup: true
-ethereum_node_docker_watchtower_enabled: true
+upgradoor_enabled: true
+upgradoor_agent_overrides: false
+upgradoor_agent_default_policy: roll
+# pubkey from seed: sops -d --extract '["secret_upgradoor_seed"]' all.sops.yaml | docker run --rm -i ghcr.io/ethpandaops/upgradoor:latest keygen signer-pubkey --seed-file -
+upgradoor_signer_public_key: Bg7WJ__UFPET9TAKFdwZvZ7-uE1QuzDABHHicdYkLdy5dmJQNfpXiOEJL7fx1cTBkVls4QvrGR8pMn3J0gvOYJ4RUZDCaSXwyvmrEopD9EEVuPSorhTTTYzz966tEQPYngia9DqcwyZQlIpC7z9onlf__bJ2HyhYINYEWi3kyqIeu1RPuyDgjgCupVdXj1lPdsqRPCE1KaH4B-3kQ--PdVT4e8VHuKJFLtQ90EoHRyxO94x6mzKmUunaWXVHeoCG557HCHCGtcrVDtRGIO_TdLtBEOgrsxMNeDaLvJ-4phELM38mr1pUIPtoq8-e6PESmXNYTtGQ_X_vmMMUDPu4KoL9L7KSZDChQRKYIDyl_Z7m7eElqHu1OTolw0RjWM432XQ-4Y_a8oS-KOOrMfp0-Cslhl5IK8t2_E6TBlVMXAnaNJDykmcLv_skelQzsjKXDRqrVYLD5NGAfSmJEi19SaEYsOgo2d8-Yd76Fl-Cs7h1R6yNX88SYIyzuy5AXzVIyTFhzPsxL5Q7N4PZz1yqWonc4QeJ0igSsMTLBFbwuKYvKfBy7PS1vQnQt5-8DTI2-TZb46aABy4dQmPvIyksdfJIkuSl_yDS-tNsYuLxZLWfGGL4pOoTel34hW_DAbBkytMWPID9p_O7rU2ozF2iX3XLoIDwQI9LdSDCzX6BwJnpon4m0E0kTW7ZFuk193yKOBfrZZ3N9OG0TjuGuhhhzGrgcMtFALuGV2Fs8tNm3Pnay0Z9JTDnvvVgWsdiIHcBcLX2lC0-LNIjzzgd2S-PFUCwV4TUAwNTyonko2FVShzo4CDZk5hmKcN3xxaLk8a1BfDRvcA-OoEN3T9E6YAbW_H58jKm7ZVLsXeVqkkWsengaklERFPnZbhZlidoVlgDuL2ULem7soTMLsatE7xFp1qCP47Rs-oCdW4NQ6iz16Uz03mLDkw7csuXGpiMHUkzPyDVjlc2ON20jIOL2tH55LqZ1CQj9zhN94ISB3saLxNmc9THQIDSyHgbd5_9XX7rKkbu5CF4sWWk3o4OEyrBNYgyAuOWn5R8OYsjYYhT45YTg7QwC9TEsLOmSaWY-ZaZr7hLW2lDtuMzTb_AmZjeXQG2F9GozVJNpF8xwazgLixnvCCnpYdcS64p8bYb4JqT5tQl0jaqrNX1kN9paC1_QzMiXiLKjiPp5KC1fg_1bmef-xW6rOa8oo3owlmL8dlsTAqGVOURRfODPhecHzLIF0tkOuOCMo63n0iUBaicksqGYVCLnNCPUfRdKWCnafDJDGx1OtuBXIpzcu_eaTPQ4VIMlDNTBv2bBM6oqi9LAV5jOZJDp_UAVfz2dwt5wxcuPKMPGwl9Fx5937-jX2cfUMPDBn813q7g1D2rmxVANwn18xyvVfu-ukvA1tLMV2SZcYJDZYUYFvspqxLv9Hs1Ku11OQYd8ZK-emqhEOawOYXSmtVv69zAsEqNetQ_36Y6jO5h8kzOFqgQ3ofJD-iQDBzZUgbZFjYFHN0mbnF9dfZu3Jc0HGxGzXRQ52bOm_qqibR8_llNT8KkzyCo9AdVZ3sxrNlupxAMrUB5ON6szTgSSTyNAiRKdRlcJwCKPfGDNRnqtHsYhsnMH0E3K32AkHO9RsAIUWoSgCKZ8iSHXzJ9BEADAfQBivUwG8AJ7kHtUlUjTQajUz9U3mnOPtORGOVhpyZPim4HDE3LT6H92QlP3UMRMaO_9M8C7FFSYt3TXmcWMHU79N9wzYd5_LCe6w
+ethereum_node_docker_watchtower_enabled: false
 ethereum_node_docker_watchtower_containers_list:
   - execution
   - beacon
@@ -194,6 +199,8 @@ json_rpc_snooper_container_volumes:
   - /data/execution-auth.secret:/execution-auth.jwt:ro
 
 # role: ethpandaops.general.generate_kubernetes_config
+# The charts read this class's values from kubernetes/secrets.sops.yaml.
+gen_kubernetes_config_class_secrets_file: ../../secrets.sops.yaml
 gen_kubernetes_config_dora_execution_snooper_port: 8961
 gen_kubernetes_config_dora_frontend_rainbowkit_id: "15fe4ab4d5c0bcb6f0dc7c398301ff0e"
 gen_kubernetes_config_dora_execution_endpoints_url: "https://raw.githubusercontent.com/ethpandaops/{{ devnet_name }}-devnets/refs/heads/master/kubernetes/{{ network_iteration }}/dora/endpoints-el.yaml"
@@ -211,6 +218,48 @@ xatu_sentry_config_server_address: "{{ ethereum_network_name }}-ingest.xatu.ethp
 xatu_sentry_config_server_auth_user: "{{ secret_xatu_sentry.user }}"
 xatu_sentry_config_server_auth_password: "{{ secret_xatu_sentry.password }}"
 xatu_sentry_config_network_name_override: "{{ ethereum_network_name }}"
+
+# Full config override: adds the Gloas SSE topics, which the sentry's default
+# subscription set deliberately excludes.
+xatu_sentry_config: |
+  logging: "info"
+  metricsAddr: ":9090"
+  name: "{{ xatu_sentry_config_name }}"
+  ntpServer: time.google.com
+  ethereum:
+    beaconNodeAddress: {{ xatu_sentry_config_beacon_uri }}
+    overrideNetworkName: {{ xatu_sentry_config_network_name_override }}
+    beaconSubscriptions:
+      - attestation
+      - single_attestation
+      - block
+      - block_gossip
+      - chain_reorg
+      - finalized_checkpoint
+      - head
+      - head_v2
+      - voluntary_exit
+      - contribution_and_proof
+      - blob_sidecar
+      - data_column_sidecar
+      - execution_payload
+      - execution_payload_gossip
+      - execution_payload_available
+      - execution_payload_bid
+      - payload_attestation_message
+      - proposer_preferences
+  beaconCommittees:
+    enabled: true
+  outputs:
+  - name: grpc
+    type: xatu
+    config:
+      address: {{ xatu_sentry_config_server_address }}
+      tls: {{ xatu_sentry_config_server_tls_enabled }}
+      maxQueueSize: 100000
+      workers: 5
+      headers:
+        authorization: "Basic {{ (xatu_sentry_config_server_auth_user + ":" + xatu_sentry_config_server_auth_password) | b64encode }}"
 
 # role: ethpandaops.general.ethereum_metrics_exporter
 ethereum_metrics_exporter_container_image: "{{ default_tooling_images.ethereum_metrics_exporter }}"
